@@ -87,11 +87,11 @@ def get_params_from_args():
 
 def execute():
     try:
-        files, args = get_params_from_args()
+        files, report = get_params_from_args()
 
         csv_data = read_all_files(*files)
 
-        if args.report == 'average-rating':
+        if report == 'average-rating':
             average_rating = get_average_ratings(csv_data)
             table = get_table(average_rating)
         else:
